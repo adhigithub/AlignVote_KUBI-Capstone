@@ -1,0 +1,4 @@
+{
+  "title": "Fund a third-party security audit of the v2 lending contracts",
+  "body": "## Summary\nWe propose hiring an independent auditing firm to review the v2 lending contracts before launch.\n\n## Scope\n- Full review of the 4 core lending contracts\n- Re-review after fixes\n- Public audit report\n\n## Cost\n$80,000 in USDC, paid from the treasury in two milestones: 50% at kickoff, 50% on delivery of the final report.\n\n## Why\nThe v2 contracts will hold user deposits. An audit reduces the chance of an exploit."
+}

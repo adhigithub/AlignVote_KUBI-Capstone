@@ -1,0 +1,28 @@
+{
+  "name": "agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "deploy": "cd ../contracts && npx hardhat run scripts/deploy.js --network localhost",
+    "setup": "node scripts/setup-user.js",
+    "tamper": "node scripts/tamper-demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@aztec/bb.js": "^5.3.0",
+    "@noir-lang/noir_js": "^1.0.0",
+    "ethers": "^6.17.0",
+    "openai": "^7.69.0",
+    "zod": "^4.6.7"
+  }
+}

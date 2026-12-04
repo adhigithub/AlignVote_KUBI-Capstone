@@ -5,7 +5,7 @@ pragma solidity >=0.8.21;
 uint256 constant N = 32768;
 uint256 constant LOG_N = 15;
 uint256 constant NUMBER_OF_PUBLIC_INPUTS = 15;
-uint256 constant VK_HASH = 0x0dc4e4cf011f285ba2a8d7e6bd6eba7aa2fa40d1e047201204b1b02a47a6e322;
+uint256 constant VK_HASH = 0x15a3e6ea2ada3b59b3b3c5c12d8d50d58af70f55783c1ab60f360d9ecfb0728f;
 library HonkVerificationKey {
     function loadVerificationKey() internal pure returns (Honk.VerificationKey memory) {
         Honk.VerificationKey memory vk = Honk.VerificationKey({
@@ -13,48 +13,48 @@ library HonkVerificationKey {
             logCircuitSize: uint256(15),
             publicInputsSize: uint256(15),
             ql: Honk.G1Point({ 
-               x: uint256(0x0b3c1b82483f9a2439c44e70fbd4f72f027378374697928113730002d1337b24),
-               y: uint256(0x19cc95f59f0f1a2b8786a8994226bdbab8a4466683049b7392ae2c31b609a6e1)
+               x: uint256(0x066ea199845b7948fc8a17c0327e1261d7af40b27de10e7a36744cc43e91d476),
+               y: uint256(0x191cde42994627cd7e7a5eb06e7922c2691b1057b75ced5df6a4a625713c6def)
             }),
             qr: Honk.G1Point({ 
-               x: uint256(0x16561c992895c1682599a76d0d0becf60a2462a18f8a1a25b7aca580bd4e48ba),
-               y: uint256(0x15d866b72bc66248f429f92a0039f65091eb1000e5f78550953673e2b4bfe8b8)
+               x: uint256(0x20cb7eb5a92a093b8a43f133af0f832167c9217318ceafe7a08b20d5f705fe4c),
+               y: uint256(0x26e817885ad04757580a87baa1e12b22fe1b647180b2e0abf7cf4336872ba588)
             }),
             qo: Honk.G1Point({ 
-               x: uint256(0x215ad7aeb41cec3a68c0362de36a7702798c2d9bed98d72b8cb16b157d079227),
-               y: uint256(0x082e6b736b3717c1d71901e81ca16c815d8ad29259d2cf97f83d67cf37bac12f)
+               x: uint256(0x19460eb1e261ff7cb60efc5d35e64a980b4ce3933495bf8848e8cc69d28d17c8),
+               y: uint256(0x19e7427674efe7968c58ef96a353cbd92523729720a272203bcb66108acf2e9e)
             }),
             q4: Honk.G1Point({ 
-               x: uint256(0x1c62dc8c59395473a3b6d1508f6df14729e6d171722bb3b2c6c7902f6f9898e4),
-               y: uint256(0x075d685c47e0eb8c150c195712b615152389f56ad906a2900fd403c886d2f2c4)
+               x: uint256(0x016853866c7e114f43e4e823086eea2814237aaceca97e13387d513e04214091),
+               y: uint256(0x28ac05281699203c29f07ee7adc16eeb8b196c6e561db8590fe91fb5608d7d9f)
             }),
             qm: Honk.G1Point({ 
-               x: uint256(0x1a90b489503d7ed44b94f23345a21e5f151cc1f1ba8b55135d50aab1c2db59e8),
-               y: uint256(0x251fc148a61a9403ee49c4369556a05d492522e3ca67dd5ca5a26aadc38186ba)
+               x: uint256(0x0e547f459ba6230ace2ef27f1b372df5fb1b273c9c74f352a4502ac25738d64e),
+               y: uint256(0x0b021194e7d5c00c34152fbd75d85782a0b5eeff384d4dd99c872937898c6560)
             }),
             qc: Honk.G1Point({ 
-               x: uint256(0x0dc5f8d6e7a5f8e9a0aa9ffa62f8ec06e279f4a09faa7a5314f22512d959a675),
-               y: uint256(0x2f2fa0255d995b77178a1dba03f54fd1da7d83bc46d10c6ee2defde560b53dfa)
+               x: uint256(0x1222f35c7a05ff15c7e7088b08fdd19445e89f9370fca4d70ed538bf475f3d44),
+               y: uint256(0x2db3997cd5b3a5b0c6a37c2c9a325dcac3d24a59c8ea0d673981b68d6ce857ca)
             }),
             qLookup: Honk.G1Point({ 
                x: uint256(0x2f9713750aa0255640cb734a8daf46506773f926bb5e6845fdffa14e23184480),
                y: uint256(0x1280eff895fbd471f178ac529d7ae95b7adf14a6af3ace6bca9f720f9e08b052)
             }),
             qArith: Honk.G1Point({ 
-               x: uint256(0x255fc6dc0441a8cfbe924bed64905ee5cd016f3ac393eafe7f2bf2d7de4b2e11),
-               y: uint256(0x05ca4afa6b5edc466d327be56d787ccec736cc05ff737ecc79f27a510170ce91)
+               x: uint256(0x0bc9403b348e94ee4951ca2249cdfd5fb2bf9d2457cac2b8747f33777649d2ff),
+               y: uint256(0x285b1ec0baa30415ec50f98d631ef822829b0b587df3776244b4ba1370d59685)
             }),
             qDeltaRange: Honk.G1Point({ 
-               x: uint256(0x138a572b0339015a176c96c1ce68c8207e80e672ceb4b13908a59383bd543c95),
-               y: uint256(0x2edac7ebfbea2fecb895c169a317cd34b5c5d116a06c7b7eba55e2fb34967db7)
+               x: uint256(0x1d4a30ed702f8501b5eb0df16f47c9c87fa09eac9d499295413072be5e4ac97f),
+               y: uint256(0x10fa4b891d99254310347bf0fd4d37bffa1e057544bdbc531806b8648a5977b2)
             }),
             qElliptic: Honk.G1Point({ 
-               x: uint256(0x2a304bb8467a7f68df183496ffba05f627c3b1a8ba0d7e5fd3f86b72e71e4127),
-               y: uint256(0x241eff5b4c40af9fa518052b4ae7a8fc8a0751148e61dbdf6d464cbbc519467c)
+               x: uint256(0x0c0ce60d7217f9cabe2519c4b89aa6e09d9c5f99a234b08dca04a73891ff8f46),
+               y: uint256(0x0fdd2f2a56611e09ad6fe5530447261bf78861ebd38abb429fa50daf8031c262)
             }),
             qMemory: Honk.G1Point({ 
-               x: uint256(0x01fe985e01ee8154fb69d729cc24cc01b238c4aec894bd0ef190f4b9d070364e),
-               y: uint256(0x2adf8a5e6313cc3db03196e24c11e7a7eb39e88f96ee6b8ce11f7a6fdc76cc42)
+               x: uint256(0x2102cde8e83f8a97b8f87bdd8cd916d5c90a2afe68b7b74d6ed1257452d2c0c3),
+               y: uint256(0x174e89fa92e2dc864c8c178d85f7e99b1334c6eea4fdd574c1260b9ff8162c58)
             }),
             qNnf: Honk.G1Point({ 
                x: uint256(0x0000000000000000000000000000000000000000000000000000000000000000),
@@ -69,20 +69,20 @@ library HonkVerificationKey {
                y: uint256(0x0000000000000000000000000000000000000000000000000000000000000000)
             }),
             s1: Honk.G1Point({ 
-               x: uint256(0x209cbb14090302686783cadbc6ba9b0746b94056f37fc5eaa5f80d5637063416),
-               y: uint256(0x24c64f6d98d79d591582799a8faa950b70b693f5a8f4651ccc18be147f489b09)
+               x: uint256(0x2cceda9ec3dc3abbfb6e8043d6bb27ef88936eb2adbd9643b35df2f6f40ea987),
+               y: uint256(0x1113f8ca59d95459514e6ca9b22ad5d484109a3e579f86727a74c81d550cd52a)
             }),
             s2: Honk.G1Point({ 
-               x: uint256(0x225710e983fb93059f998535415963e3c2f8e8a86cbf64dba11ba0d044b4f111),
-               y: uint256(0x2d62fcc186e6ee935e281bd9855430a798acbee37ed0a49f7a95863df252a8f0)
+               x: uint256(0x2db34ffb894607bae3a6867453fd5b99eeb42e36549d4d8dbc8b4eb70910c884),
+               y: uint256(0x18ae3413a594602849c988b9b3d2a44ba19a55a8236a0fa33edffc506a5adb27)
             }),
             s3: Honk.G1Point({ 
-               x: uint256(0x2e64406adbcccea73f80d0e8ca02088755e6e18ea3ecf74c71e911147cd20e01),
-               y: uint256(0x2445b1f19e4bd94b1101382f96b454cb39fcd819e8bcf53d11979fc8d4d8ba9b)
+               x: uint256(0x19920f2a901ad8fc498f0c62b9f3354c032f375ed7d79978d6e5a4c37d169a32),
+               y: uint256(0x1671fcd242491b3933c591092c585fd95a4b4083ac58af79fbb8125ca352fd6a)
             }),
             s4: Honk.G1Point({ 
-               x: uint256(0x00a2c61734f9252daaf09ae6bafb0189fca345d6c05559096ed16cbe54905ce3),
-               y: uint256(0x1e92bdd9f60f8f079dcba2d69a6b180f6b373f5616b47d4ad472a9c4ea4f186a)
+               x: uint256(0x0b2b80f8a03beaca36e61b2005250cae10667c1564da9537db276c8af955c87a),
+               y: uint256(0x0fe860dfd8418272e35adc27c28901907b10c0802f743ee22f2d05af24f0fe01)
             }),
             t1: Honk.G1Point({ 
                x: uint256(0x1815ae7cb52ee145173d34632ce8676bd925850356f246b8c2994e385fe68f1c),
@@ -101,28 +101,28 @@ library HonkVerificationKey {
                y: uint256(0x2984a61c67686dd6c78a1869ebb3968f361a628b3d1cb67645b2a7b8c9cdced4)
             }),
             id1: Honk.G1Point({ 
-               x: uint256(0x13e9af93735eb0cfc82d9652b31d7b5e659f4de8c6c3494f7888ee37be6747eb),
-               y: uint256(0x16170919c0c9e86d99a7822d018f67d13971c39bf90a78098c4cfde7c16be339)
+               x: uint256(0x24d8d09b5892c8653f63128b2c5d66651e4b3fe4c78b278ba07b155868eaa3fc),
+               y: uint256(0x1197f7ffbeb6d9ebb101275631b67f4f6f68e67f6d5ede27936a4369a3d90a2f)
             }),
             id2: Honk.G1Point({ 
-               x: uint256(0x0e2e2323ac11fcac5de0b24228d0bd9db9d4da8e58a60131c694da9619edc75d),
-               y: uint256(0x1626387d5a006b2a35ce636d94b9899a97b9e15734373e68ddf19c0ebff7ba16)
+               x: uint256(0x131ebf69d68c374bbc8f94addf6606c0a7d3bed9b413660d243aa80d57571178),
+               y: uint256(0x0bdbc1a026c312f7d7ad0bca47687f561b78d5c8e91933bdd9558d42e64b46b2)
             }),
             id3: Honk.G1Point({ 
-               x: uint256(0x033850a9aa6b3cb7164ebbb5fc33ed0d2b54b700c3d2315b8292f7f9c41b6ac9),
-               y: uint256(0x068f9ca4c5d980206dd0b7aaa2d6a747a53f4f21b3e599c03a45c2bdb6fb70cd)
+               x: uint256(0x28d2d0e55f918d724d5cdcbc3c7e37edd373f65cf972c4f6f901a86aaf6ed616),
+               y: uint256(0x1488caf30996d90b817ea730c373f22dd275d72a54c64efbe4a7830801d6c84e)
             }),
             id4: Honk.G1Point({ 
-               x: uint256(0x13b9478e15ad0410b0f92898fdb5b28331734cf87d4ef0863f226880ad00d176),
-               y: uint256(0x051fdc435af1fdbf8739250da92035865de2b57da7cccced69139cdd6bd9d748)
+               x: uint256(0x1d60799a215933f5ebd4cb4240053e9ebb8ad0ee5d1fd1b7391328d0311cc5bb),
+               y: uint256(0x00a7af2ae32981d1f100612211d2b34c78f4bd7c69b3c9de681e74935168c112)
             }),
             lagrangeFirst: Honk.G1Point({ 
                x: uint256(0x2a56ce41f6b0be13b9c26747621b821eee81b23a887f299049b14c11e98460d6),
                y: uint256(0x1aa98f2de3ddda547d8f6de4e725ded5827d6338c78656c0d12ca1aea6ef2c7c)
             }),
             lagrangeLast: Honk.G1Point({ 
-               x: uint256(0x169d869afbf3e03ebadc9b23ab08107e27a00458e83756f3b7ec1f4f8904cf95),
-               y: uint256(0x1de929d725248eb15a204b7125732e830975700375afbc0b9c4f177c682ced96)
+               x: uint256(0x056d761c1d1dfc519e08abd3c9440577830226b9d4e5730dc030889a936dbf47),
+               y: uint256(0x21c8b24b26f212c285cf0dcef74ed91912ddf66660db0ae77af2b498e7ed21ce)
             })
         });
         return vk;
@@ -321,7 +321,7 @@ function equal(Fr a, Fr b) pure returns (bool) {
 
 uint256 constant CONST_PROOF_SIZE_LOG_N = 25;
 
-uint256 constant NUMBER_OF_SUBRELATIONS = 31;
+uint256 constant NUMBER_OF_SUBRELATIONS = 29;
 uint256 constant BATCHED_RELATION_PARTIAL_LENGTH = 8;
 uint256 constant ZK_BATCHED_RELATION_PARTIAL_LENGTH = 9;
 uint256 constant NUMBER_OF_ENTITIES = 41;
@@ -433,7 +433,6 @@ library Honk {
     struct RelationParameters {
         // challenges
         Fr eta;
-        Fr romLogupGamma; // ROM-LogUp additive offset
         Fr beta;
         Fr gamma;
         // derived
@@ -543,6 +542,15 @@ library ZKTranscriptLib {
         return t;
     }
 
+    function splitChallenge(Fr challenge) internal pure returns (Fr first, Fr second) {
+        uint256 challengeU256 = uint256(Fr.unwrap(challenge));
+        // Split into two equal 127-bit chunks (254/2)
+        uint256 lo = challengeU256 & 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF; // 127 bits
+        uint256 hi = challengeU256 >> 127;
+        first = FrLib.from(lo);
+        second = FrLib.from(hi);
+    }
+
     function generateRelationParametersChallenges(
         Honk.ZKProof memory proof,
         bytes32[] calldata publicInputs,
@@ -550,8 +558,7 @@ library ZKTranscriptLib {
         uint256 publicInputsSize,
         Fr previousChallenge
     ) internal pure returns (Honk.RelationParameters memory rp, Fr nextPreviousChallenge) {
-        (rp.eta, rp.romLogupGamma, previousChallenge) =
-            generateEtaChallenge(proof, publicInputs, vkHash, publicInputsSize);
+        (rp.eta, previousChallenge) = generateEtaChallenge(proof, publicInputs, vkHash, publicInputsSize);
 
         (rp.beta, rp.gamma, nextPreviousChallenge) = generateBetaGammaChallenges(previousChallenge, proof);
     }
@@ -561,7 +568,7 @@ library ZKTranscriptLib {
         bytes32[] calldata publicInputs,
         uint256 vkHash,
         uint256 publicInputsSize
-    ) internal pure returns (Fr eta, Fr romLogupGamma, Fr previousChallenge) {
+    ) internal pure returns (Fr eta, Fr previousChallenge) {
         // Size: 1 (vkHash) + publicInputsSize + 8 (geminiMask(2) + 3 wires(6))
         bytes32[] memory round0 = new bytes32[](1 + publicInputsSize + 8);
         round0[0] = bytes32(vkHash);
@@ -587,9 +594,8 @@ library ZKTranscriptLib {
         round0[1 + publicInputsSize + 6] = bytes32(proof.w3.x);
         round0[1 + publicInputsSize + 7] = bytes32(proof.w3.y);
 
-        eta = FrLib.from(uint256(keccak256(abi.encodePacked(round0))) % P);
-        romLogupGamma = FrLib.from(uint256(keccak256(abi.encodePacked(Fr.unwrap(eta)))) % P);
-        previousChallenge = romLogupGamma;
+        previousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(round0))) % P);
+        (eta,) = splitChallenge(previousChallenge);
     }
 
     function generateBetaGammaChallenges(Fr previousChallenge, Honk.ZKProof memory proof)
@@ -606,9 +612,8 @@ library ZKTranscriptLib {
         round1[5] = bytes32(proof.w4.x);
         round1[6] = bytes32(proof.w4.y);
 
-        beta = FrLib.from(uint256(keccak256(abi.encodePacked(round1))) % P);
-        gamma = FrLib.from(uint256(keccak256(abi.encodePacked(Fr.unwrap(beta)))) % P);
-        nextPreviousChallenge = gamma;
+        nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(round1))) % P);
+        (beta, gamma) = splitChallenge(nextPreviousChallenge);
     }
 
     // Alpha challenges non-linearise the gate contributions
@@ -626,7 +631,8 @@ library ZKTranscriptLib {
         alpha0[4] = proof.zPerm.y;
 
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(alpha0))) % P);
-        Fr alpha = nextPreviousChallenge;
+        Fr alpha;
+        (alpha,) = splitChallenge(nextPreviousChallenge);
 
         // Compute powers of alpha for batching subrelations
         alphas[0] = alpha;
@@ -641,7 +647,7 @@ library ZKTranscriptLib {
         returns (Fr[CONST_PROOF_SIZE_LOG_N] memory gateChallenges, Fr nextPreviousChallenge)
     {
         previousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(Fr.unwrap(previousChallenge)))) % P);
-        gateChallenges[0] = previousChallenge;
+        (gateChallenges[0],) = splitChallenge(previousChallenge);
         for (uint256 i = 1; i < logN; i++) {
             gateChallenges[i] = gateChallenges[i - 1] * gateChallenges[i - 1];
         }
@@ -660,7 +666,7 @@ library ZKTranscriptLib {
         challengeData[2] = proof.libraCommitments[0].y;
         challengeData[3] = Fr.unwrap(proof.libraSum);
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(challengeData))) % P);
-        libraChallenge = nextPreviousChallenge;
+        (libraChallenge,) = splitChallenge(nextPreviousChallenge);
     }
 
     function generateSumcheckChallenges(Honk.ZKProof memory proof, Fr prevChallenge, uint256 logN)
@@ -676,7 +682,8 @@ library ZKTranscriptLib {
                 univariateChal[j + 1] = proof.sumcheckUnivariates[i][j];
             }
             prevChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(univariateChal))) % P);
-            sumcheckChallenges[i] = prevChallenge;
+
+            (sumcheckChallenges[i],) = splitChallenge(prevChallenge);
         }
         nextPreviousChallenge = prevChallenge;
     }
@@ -702,7 +709,7 @@ library ZKTranscriptLib {
         rhoChallengeElements[i + 1] = proof.libraCommitments[2].y;
 
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(rhoChallengeElements))) % P);
-        rho = nextPreviousChallenge;
+        (rho,) = splitChallenge(nextPreviousChallenge);
     }
 
     function generateGeminiRChallenge(Honk.ZKProof memory proof, Fr prevChallenge, uint256 logN)
@@ -719,7 +726,8 @@ library ZKTranscriptLib {
         }
 
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(gR))) % P);
-        geminiR = nextPreviousChallenge;
+
+        (geminiR,) = splitChallenge(nextPreviousChallenge);
     }
 
     function generateShplonkNuChallenge(Honk.ZKProof memory proof, Fr prevChallenge, uint256 logN)
@@ -741,7 +749,7 @@ library ZKTranscriptLib {
         }
 
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(shplonkNuChallengeElements))) % P);
-        shplonkNu = nextPreviousChallenge;
+        (shplonkNu,) = splitChallenge(nextPreviousChallenge);
     }
 
     function generateShplonkZChallenge(Honk.ZKProof memory proof, Fr prevChallenge)
@@ -756,7 +764,7 @@ library ZKTranscriptLib {
         shplonkZChallengeElements[2] = proof.shplonkQ.y;
 
         nextPreviousChallenge = FrLib.from(uint256(keccak256(abi.encodePacked(shplonkZChallengeElements))) % P);
-        shplonkZ = nextPreviousChallenge;
+        (shplonkZ,) = splitChallenge(nextPreviousChallenge);
     }
 
     function loadProof(bytes calldata proof, uint256 logN) internal pure returns (Honk.ZKProof memory p) {
@@ -948,7 +956,6 @@ library RelationsLib {
         accumulateDeltaRangeRelation(purportedEvaluations, evaluations, powPartialEval);
         accumulateEllipticRelation(purportedEvaluations, evaluations, powPartialEval);
         accumulateMemoryRelation(purportedEvaluations, rp, evaluations, powPartialEval);
-        accumulateRomLogupRelation(purportedEvaluations, rp, evaluations, powPartialEval);
         accumulateNnfRelation(purportedEvaluations, evaluations, powPartialEval);
         accumulatePoseidonExternalRelation(purportedEvaluations, evaluations, powPartialEval);
         accumulatePoseidonInternalRelation(purportedEvaluations, evaluations, powPartialEval);
@@ -1399,40 +1406,6 @@ library RelationsLib {
         evals[14] = ap.memory_identity;
     }
 
-    /**
-     * ROM LogUp sub-relations (single-value ROM tables)
-     *
-     * Wire layout on ROM-LogUp rows: (w1, w2, w3, w4) = (index, value, multiplicity, inverse), q_c = array id.
-     * Two selector bitpatterns identify these rows within the q_memory-gated region:
-     *   q_logup_table = q_2 * (1 - q_1)  (table entry: w3 = m_i, the read count)
-     *   q_logup_read  = q_4 * (1 - q_1)  (read access: w3 = 0)
-     * The (1 - q_1) factor distinguishes them from ROM_CONSISTENCY (q_1 = q_2 = 1) and RAM_TIMESTAMP
-     * (q_1 = q_4 = 1). The fingerprint denominator is romLogupGamma + index + eta * value + eta_two * array_id,
-     * where romLogupGamma is an independent challenge (not a power of eta) so the LogUp partial-fraction
-     * soundness argument holds. Split into its own function (rather than folded into accumulateMemoryRelation)
-     * to avoid stack-too-deep. See relations/memory_relation.hpp for the soundness argument.
-     */
-    function accumulateRomLogupRelation(
-        Fr[NUMBER_OF_ENTITIES] memory p,
-        Honk.RelationParameters memory rp,
-        Fr[NUMBER_OF_SUBRELATIONS] memory evals,
-        Fr domainSep
-    ) internal pure {
-        Fr eta_two = rp.eta * rp.eta;
-
-        Fr q_logup_table = wire(p, WIRE.Q_R) * (ONE - wire(p, WIRE.Q_L));
-        Fr q_logup_read = wire(p, WIRE.Q_4) * (ONE - wire(p, WIRE.Q_L));
-        Fr denom = rp.romLogupGamma + wire(p, WIRE.W_L) + (wire(p, WIRE.W_R) * rp.eta) + (wire(p, WIRE.Q_C) * eta_two);
-
-        // Subrelation 6: per-row inverse correctness (linearly independent, scaled by domainSep). deg 5.
-        evals[20] =
-            (q_logup_table + q_logup_read) * (wire(p, WIRE.W_4) * denom - ONE) * (wire(p, WIRE.Q_MEMORY) * domainSep);
-
-        // Subrelation 7: LogUp sum identity. Linearly dependent: summed across the trace, so NOT scaled by
-        // domainSep (mirrors the log-derivative lookup subrelation). deg 5.
-        evals[21] = (q_logup_read - q_logup_table * wire(p, WIRE.W_O)) * wire(p, WIRE.W_4) * wire(p, WIRE.Q_MEMORY);
-    }
-
     function accumulateNnfRelation(
         Fr[NUMBER_OF_ENTITIES] memory p,
         Fr[NUMBER_OF_SUBRELATIONS] memory evals,
@@ -1506,7 +1479,7 @@ library RelationsLib {
 
         ap.nnf_identity = non_native_field_identity + limb_accumulator_identity;
         ap.nnf_identity = ap.nnf_identity * (wire(p, WIRE.Q_NNF) * domainSep);
-        evals[22] = ap.nnf_identity;
+        evals[20] = ap.nnf_identity;
     }
 
     function accumulatePoseidonExternalRelation(
@@ -1542,13 +1515,13 @@ library RelationsLib {
         ep.v3 = ep.t2 + ep.v4; // u_1 + 3u_2 + 5u_3 + 7u_4
 
         ep.q_pos_by_scaling = wire(p, WIRE.Q_POSEIDON2_EXTERNAL) * domainSep;
-        evals[23] = evals[23] + ep.q_pos_by_scaling * (ep.v1 - wire(p, WIRE.W_L_SHIFT));
+        evals[21] = evals[21] + ep.q_pos_by_scaling * (ep.v1 - wire(p, WIRE.W_L_SHIFT));
 
-        evals[24] = evals[24] + ep.q_pos_by_scaling * (ep.v2 - wire(p, WIRE.W_R_SHIFT));
+        evals[22] = evals[22] + ep.q_pos_by_scaling * (ep.v2 - wire(p, WIRE.W_R_SHIFT));
 
-        evals[25] = evals[25] + ep.q_pos_by_scaling * (ep.v3 - wire(p, WIRE.W_O_SHIFT));
+        evals[23] = evals[23] + ep.q_pos_by_scaling * (ep.v3 - wire(p, WIRE.W_O_SHIFT));
 
-        evals[26] = evals[26] + ep.q_pos_by_scaling * (ep.v4 - wire(p, WIRE.W_4_SHIFT));
+        evals[24] = evals[24] + ep.q_pos_by_scaling * (ep.v4 - wire(p, WIRE.W_4_SHIFT));
     }
 
     function accumulatePoseidonInternalRelation(
@@ -1580,16 +1553,16 @@ library RelationsLib {
         ip.q_pos_by_scaling = wire(p, WIRE.Q_POSEIDON2_INTERNAL) * domainSep;
 
         ip.v1 = ip.u1 * INTERNAL_MATRIX_DIAGONAL[0] + ip.u_sum;
-        evals[27] = evals[27] + ip.q_pos_by_scaling * (ip.v1 - wire(p, WIRE.W_L_SHIFT));
+        evals[25] = evals[25] + ip.q_pos_by_scaling * (ip.v1 - wire(p, WIRE.W_L_SHIFT));
 
         ip.v2 = ip.u2 * INTERNAL_MATRIX_DIAGONAL[1] + ip.u_sum;
-        evals[28] = evals[28] + ip.q_pos_by_scaling * (ip.v2 - wire(p, WIRE.W_R_SHIFT));
+        evals[26] = evals[26] + ip.q_pos_by_scaling * (ip.v2 - wire(p, WIRE.W_R_SHIFT));
 
         ip.v3 = ip.u3 * INTERNAL_MATRIX_DIAGONAL[2] + ip.u_sum;
-        evals[29] = evals[29] + ip.q_pos_by_scaling * (ip.v3 - wire(p, WIRE.W_O_SHIFT));
+        evals[27] = evals[27] + ip.q_pos_by_scaling * (ip.v3 - wire(p, WIRE.W_O_SHIFT));
 
         ip.v4 = ip.u4 * INTERNAL_MATRIX_DIAGONAL[3] + ip.u_sum;
-        evals[30] = evals[30] + ip.q_pos_by_scaling * (ip.v4 - wire(p, WIRE.W_4_SHIFT));
+        evals[28] = evals[28] + ip.q_pos_by_scaling * (ip.v4 - wire(p, WIRE.W_4_SHIFT));
     }
 
     // Batch subrelation evaluations using precomputed powers of alpha

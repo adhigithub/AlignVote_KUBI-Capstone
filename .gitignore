@@ -5,3 +5,5 @@ contracts/typechain-types/
 contracts/coverage/
 .env
 circuits/target/
+agent/user.*.json
+agent/deployment.local.json
