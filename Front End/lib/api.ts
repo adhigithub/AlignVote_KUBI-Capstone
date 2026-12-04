@@ -26,6 +26,10 @@ export const getDecisions = (user: string) => call<Decision[]>(`/decisions?user=
 export const getVotes = (user: string) => call<CastVote[]>(`/votes?user=${user}`);
 export const getRules = (user: string) => call<RulesStatus>(`/rules?user=${user}`);
 
+/** The raw ZK receipt from an agent vote transaction. */
+export const getProof = (txHash: string) =>
+  call<{ proof: string; bytes: number; publicInputs: string[]; vote: string }>(`/proof?tx=${txHash}`);
+
 /** Saves rules with the agent; returns the fingerprint to seal on-chain with your wallet. */
 export const saveRules = (user: string, rules: Rules) => call<{ rulesHash: `0x${string}` }>("/rules", { user, rules });
 

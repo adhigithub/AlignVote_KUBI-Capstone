@@ -7,13 +7,15 @@
 //   GET  /api/rules?user=0x       this user's saved rules + on-chain status
 //   POST /api/rules               { user, rules } → saves rules, returns the fingerprint to seal on-chain
 //   POST /api/run                 { space?: "uniswapgovernance.eth", examples?: true, count?: 1 } → agent reads + votes
+//                                 { proposals: [{ key, dao, title, body }] } → read proposals a DAO site sends (KUBI)
+//   POST /api/tamper              { user, proposalId } → demo: a "hacked" agent tries to flip a vote; shows each attempt failing
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { ethers } from "ethers";
 import { wallet, alignVote, networkName, networkFile, rpcUrl, txLink, ROOT, STATUS } from "./chain.js";
 import { TOPICS } from "./topics.js";
-import { rulesHash, newSalt, toWeights } from "./zk.js";
+import { rulesHash, newSalt, toWeights, makeReceipt, CHOICE } from "./zk.js";
 import { getProposals } from "./snapshot.js";
 import { runAgent } from "./pipeline.js";
 import * as store from "./store.js";
@@ -21,6 +23,13 @@ import * as store from "./store.js";
 if (fs.existsSync(path.join(ROOT, ".env"))) process.loadEnvFile(path.join(ROOT, ".env"));
 const PORT = Number(process.env.PORT || 4001);
 const CHAIN_IDS = { local: 31337, baseSepolia: 84532 };
+
+// Errors the ZK verifier contract (Verifier.sol) throws when a proof is wrong, by selector
+const VERIFIER_ERRORS = Object.fromEntries(
+  ["SumcheckFailed", "ShpleminiFailed", "ConsistencyCheckFailed", "PublicInputsLengthWrong", "ProofLengthWrongWithLogN",
+    "PointAtInfinity", "ValueGeFieldOrder", "ValueGeGroupOrder", "ValueGeLimbMax", "GeminiChallengeInSubgroup"]
+    .map((name) => [ethers.id(`${name}()`).slice(0, 10), name]),
+);
 
 const DEFAULT_RULES = JSON.parse(fs.readFileSync(path.join(ROOT, "rules.json"), "utf8"));
 
@@ -45,7 +54,7 @@ const routes = {
   },
 
   "GET /api/proposals": () =>
-    store.load().proposals.map(({ key, ...p }) => ({ ...p, txLink: txLink(p.txHash) })).reverse(),
+    store.load().proposals.map(({ key, ...p }) => ({ ...p, source: key, txLink: txLink(p.txHash) })).reverse(),
 
   "GET /api/decisions": (url) => {
     const user = userParam(url);
@@ -77,6 +86,26 @@ const routes = {
       });
     }
     return out.sort((a, b) => b.castAt - a.castAt);
+  },
+
+  // The raw ZK receipt, read back from the vote transaction it was sent in
+  "GET /api/proof": async (url) => {
+    const hash = url.searchParams.get("tx");
+    if (!hash || !/^0x[0-9a-fA-F]{64}$/.test(hash)) throw httpError(400, "Add ?tx=0x... (a transaction hash)");
+    const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
+    const tx = await contract.runner.provider.getTransaction(hash);
+    if (!tx) throw httpError(404, "Transaction not found");
+    const call = contract.interface.parseTransaction({ data: tx.data });
+    if (call?.name !== "castVoteFor") throw httpError(400, "Not an agent vote");
+    const [user, id, choice, proof] = call.args;
+    return {
+      proof,
+      bytes: (proof.length - 2) / 2,
+      user,
+      proposalId: Number(id),
+      vote: Number(choice) === 1 ? "YES" : "NO",
+      publicInputs: await contract.publicInputs(user, id, choice),
+    };
   },
 
   "GET /api/rules": async (url) => {
@@ -113,6 +142,56 @@ const routes = {
     return { rulesHash: await rulesHash(rules, salt) };
   },
 
+  // Demo: pretend the agent was hacked and try to flip the user's vote. Nothing is changed:
+  // attempts are simulated against the real contract (staticCall), so they cost nothing.
+  "POST /api/tamper": async (_url, body) => {
+    if (!body.user || !ethers.isAddress(body.user)) throw httpError(400, "user must be a wallet address");
+    const user = ethers.getAddress(body.user);
+    const id = Number(body.proposalId);
+    const { users, proposals, decisions } = store.load();
+    const p = proposals.find((x) => x.id === id);
+    const d = decisions.find((x) => x.user === user && x.proposalId === id && x.status === "voted");
+    if (!p || !users[user] || !d) throw httpError(400, "The agent hasn't voted on this proposal for you yet.");
+
+    const honest = d.vote;
+    const flipped = honest === "YES" ? "NO" : "YES";
+    const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
+    const why = (e) => {
+      if (e.reason) return e.reason;
+      const err = VERIFIER_ERRORS[e.data?.slice(0, 10)];
+      return err ? `the ZK verifier found the proof invalid (${err})` : e.shortMessage || "rejected";
+    };
+    const steps = [];
+
+    // 1. Ask the ZK circuit for a proof of the flipped vote
+    try {
+      await makeReceipt({ rules: users[user].rules, salt: users[user].salt, topicScores: p.scores, choice: flipped });
+      steps.push({ attempt: `Make a proof that your rules say ${flipped}`, result: "Unexpected: a proof was made", blocked: false });
+    } catch {
+      steps.push({ attempt: `Make a proof that your rules say ${flipped}`, result: `Impossible. Your rules lead to ${honest}, so no ${flipped} proof can exist.`, blocked: true });
+    }
+
+    // 2. Reuse the real proof, but submit the flipped vote
+    const tx = await contract.runner.provider.getTransaction(d.txHash);
+    const proof = contract.interface.parseTransaction({ data: tx.data }).args[3];
+    try {
+      await contract.castVoteFor.staticCall(user, id, CHOICE[flipped], proof);
+      steps.push({ attempt: `Reuse your real ${honest} proof, but submit ${flipped}`, result: "Unexpected: accepted", blocked: false });
+    } catch (e) {
+      steps.push({ attempt: `Reuse your real ${honest} proof, but submit ${flipped}`, result: `Contract rejected it: ${why(e)}`, blocked: true });
+    }
+
+    // 3. Submit a forged (random) proof
+    try {
+      await contract.castVoteFor.staticCall(user, id, CHOICE[flipped], ethers.hexlify(ethers.randomBytes((proof.length - 2) / 2)));
+      steps.push({ attempt: `Forge a fake proof for ${flipped}`, result: "Unexpected: accepted", blocked: false });
+    } catch (e) {
+      steps.push({ attempt: `Forge a fake proof for ${flipped}`, result: `Contract rejected it: ${why(e)}`, blocked: true });
+    }
+
+    return { honest, flipped, steps };
+  },
+
   "POST /api/run": async (_url, body) => {
     const count = Math.min(Number(body.count || 1), 5);
     let proposals = [];
@@ -121,6 +200,14 @@ const routes = {
       proposals = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
     } else if (body.space) {
       proposals = await getProposals(String(body.space), count);
+    } else if (Array.isArray(body.proposals)) {
+      // Proposals from a DAO's own site (the KUBI voting page). Keep only plain text fields.
+      proposals = body.proposals.slice(0, 10).map((p) => ({
+        key: `kubi:${String(p.key).slice(0, 100)}`,
+        dao: String(p.dao || "KUBI").slice(0, 50),
+        title: String(p.title || "").slice(0, 200),
+        body: String(p.body || "").slice(0, 4000),
+      })).filter((p) => p.title);
     }
     const lines = [];
     await runAgent(proposals, (line) => {
@@ -147,8 +234,12 @@ async function readBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  // The website runs on another port, so allow it to call us (CORS)
-  res.setHeader("Access-Control-Allow-Origin", process.env.WEB_ORIGIN || "http://localhost:3000");
+  // The websites run on other ports, so allow them to call us (CORS).
+  // WEB_ORIGIN is a comma-separated list: our site (3000) and the club DAO site (3003).
+  const allowed = (process.env.WEB_ORIGIN || "http://localhost:3000,http://localhost:3003").split(",").map((s) => s.trim());
+  const origin = req.headers.origin;
+  res.setHeader("Access-Control-Allow-Origin", allowed.includes(origin) ? origin : allowed[0]);
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") return res.writeHead(204).end();

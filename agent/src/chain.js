@@ -48,6 +48,7 @@ const ABI = [
   "function permissions(address user) view returns (address agent, uint64 expiry)",
   "function castVoteFor(address user, uint256 id, uint8 choice, bytes proof)",
   "function votes(uint256 id, address voter) view returns (uint8 choice, uint64 castAt, uint8 status)",
+  "function publicInputs(address user, uint256 id, uint8 choice) view returns (bytes32[])",
   "event ProposalCreated(uint256 indexed id, uint8[5] topicScores, uint64 endTime)",
 ];
 

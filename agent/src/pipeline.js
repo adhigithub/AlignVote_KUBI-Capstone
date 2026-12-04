@@ -25,6 +25,7 @@ export async function runAgent(proposals, log = console.log) {
 }
 
 function keyOf(raw) {
+  if (raw.key) return raw.key; // proposals sent by a DAO site, e.g. "kubi:1-0x..."
   return raw.id ? `snapshot:${raw.id}` : `title:${raw.title}`;
 }
 
@@ -53,7 +54,7 @@ async function addProposal(raw, log) {
     d.proposals.push({
       id,
       key,
-      dao: raw.space?.name || raw.space?.id || "Example",
+      dao: raw.dao || raw.space?.name || raw.space?.id || "Example",
       title: raw.title,
       body: (raw.body || "").slice(0, 2000),
       endsAt: endTime * 1000,
