@@ -1,48 +1,65 @@
-// Puts a vote on-chain: post the proposal's AI summary, make a ZK receipt, submit the vote.
+// Puts votes on-chain: post the proposal's AI summary, make a ZK receipt, submit the vote.
 import fs from "node:fs";
 import { wallet, alignVote, networkFile, txLink, STATUS } from "./chain.js";
 import { makeReceipt, rulesHash, CHOICE } from "./zk.js";
 
 const WEEK = 7 * 24 * 60 * 60;
 
-function loadUser() {
-  const file = networkFile("user");
-  if (!fs.existsSync(file)) throw new Error("No user set up yet. Run: node scripts/setup-user.js");
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+/** Posts a proposal's agreed topic scores on-chain. Returns { id, endTime, txHash }. */
+export async function postProposal(topicScores) {
+  const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
+  const endTime = Math.floor(Date.now() / 1000) + WEEK;
+  const receipt = await (await contract.createProposal(topicScores, endTime)).wait();
+  const event = receipt.logs.map((l) => contract.interface.parseLog(l)).find((e) => e?.name === "ProposalCreated");
+  return { id: Number(event.args.id), endTime, txHash: receipt.hash };
 }
 
 /**
- * topicScores: [Security, Marketing, DevGrants, Treasury, Governance], each 0..2
- * choice: "YES" or "NO"
+ * Votes for one user with a ZK receipt.
+ * user: { address, rules, salt }   choice: "YES" | "NO"
  */
-export async function voteOnChain({ rules, topicScores, choice, log = console.log }) {
-  const user = loadUser();
-  const agent = wallet("AGENT_PRIVATE_KEY");
-  const contract = alignVote(agent); // the AGENT signs these transactions
+export async function castForUser(user, proposalId, topicScores, choice) {
+  const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
+  const { proof, rulesHash: hash } = await makeReceipt({ rules: user.rules, salt: user.salt, topicScores, choice });
+  const receipt = await (await contract.castVoteFor(user.address, proposalId, CHOICE[choice], proof)).wait();
+  return { txHash: receipt.hash, gasUsed: receipt.gasUsed, rulesHash: hash };
+}
 
-  // Make sure the rules on this computer still match what the user sealed on-chain
-  const onChain = await contract.rulesHash(user.address);
-  if (onChain !== (await rulesHash(rules, user.salt))) {
-    throw new Error("rules.json changed since setup. Run setup again: node scripts/setup-user.js");
+/** Can the agent vote for this user right now? (permission not expired + rules match what's on-chain) */
+export async function canVoteFor(user) {
+  const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
+  const agent = wallet("AGENT_PRIVATE_KEY").address;
+  const [perm, onChainHash] = await Promise.all([contract.permissions(user.address), contract.rulesHash(user.address)]);
+  if (perm.agent.toLowerCase() !== agent.toLowerCase()) return { ok: false, why: "Agent is not turned on" };
+  if (Number(perm.expiry) * 1000 < Date.now()) return { ok: false, why: "Agent permission expired" };
+  if (onChainHash !== (await rulesHash(user.rules, user.salt))) return { ok: false, why: "Rules changed: save them again" };
+  return { ok: true };
+}
+
+// ---------- Command-line version (uses rules.json + user.<network>.json from setup-user.js) ----------
+
+function loadCliUser(rules) {
+  const file = networkFile("user");
+  if (!fs.existsSync(file)) throw new Error("No user set up yet. Run: node scripts/setup-user.js");
+  return { ...JSON.parse(fs.readFileSync(file, "utf8")), rules };
+}
+
+export async function voteOnChain({ rules, topicScores, choice, log = console.log }) {
+  const user = loadCliUser(rules);
+  const check = await canVoteFor(user);
+  if (!check.ok) {
+    throw new Error(`${check.why}. Run setup again: node scripts/setup-user.js`);
   }
 
-  // 1. Post the proposal + its AI summary publicly, before voting
-  const end = Math.floor(Date.now() / 1000) + WEEK;
-  const created = await (await contract.createProposal(topicScores, end)).wait();
-  const id = contract.interface.parseLog(created.logs.find((l) => contract.interface.parseLog(l))).args.id;
+  const { id } = await postProposal(topicScores);
   log(`   ✔ Proposal #${id} posted on-chain with scores [${topicScores.join(", ")}]`);
 
-  // 2. Make the ZK receipt (the user's rules stay secret)
   const t0 = Date.now();
-  const { proof } = await makeReceipt({ rules, salt: user.salt, topicScores, choice });
-  log(`   ✔ ZK receipt made (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+  const { txHash, gasUsed } = await castForUser(user, id, topicScores, choice);
+  log(`   ✔ ZK receipt made and vote accepted by the contract (${((Date.now() - t0) / 1000).toFixed(1)}s, gas ${gasUsed})`);
 
-  // 3. Submit the vote; the contract checks permission + receipt
-  const tx = await contract.castVoteFor(user.address, id, CHOICE[choice], proof);
-  const receipt = await tx.wait();
-  const v = await contract.votes(id, user.address);
-  log(`   ✔ Vote accepted by the contract. Gas used: ${receipt.gasUsed}`);
+  const v = await alignVote(wallet("AGENT_PRIVATE_KEY")).votes(id, user.address);
   log(`   ✔ Status: ${STATUS[Number(v.status)]} (you can cancel within 24 hours)`);
-  log(`   tx: ${txLink(receipt.hash) || receipt.hash}`);
-  return { id, txHash: receipt.hash };
+  log(`   tx: ${txLink(txHash) || txHash}`);
+  return { id, txHash };
 }

@@ -13,6 +13,7 @@ export default function Delegates() {
     <>
       <h1>Delegates</h1>
       <p className="lede">Every delegate vote has to match their posted promises, or it doesn't count.</p>
+      <div className="notice warn">Preview with demo data. Delegate promises aren&apos;t built yet.</div>
       {list.map((d) => (
         <article className="panel" key={d.address}>
           <div className="row">

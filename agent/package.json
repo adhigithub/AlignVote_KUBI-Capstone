@@ -11,7 +11,8 @@
     "test": "node --test",
     "deploy": "cd ../contracts && npx hardhat run scripts/deploy.js --network localhost",
     "setup": "node scripts/setup-user.js",
-    "tamper": "node scripts/tamper-demo.js"
+    "tamper": "node scripts/tamper-demo.js",
+    "server": "node src/server.js"
   },
   "keywords": [],
   "author": "",

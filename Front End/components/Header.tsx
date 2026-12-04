@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAccount, useConnect, useDisconnect, useSwitchChain } from "wagmi";
-import { baseSepolia } from "@/lib/chain";
+import { targetChain } from "@/lib/chain";
 
 const links = [
   { href: "/", label: "Proposals" },
@@ -17,7 +17,7 @@ export default function Header() {
   const { connect, connectors, isPending } = useConnect();
   const { disconnect } = useDisconnect();
   const { switchChain } = useSwitchChain();
-  const wrongNetwork = isConnected && chainId !== baseSepolia.id;
+  const wrongNetwork = isConnected && chainId !== targetChain.id;
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function Header() {
       {wrongNetwork && (
         <div className="notice warn">
           Your wallet is on the wrong network.{" "}
-          <button className="link" onClick={() => switchChain({ chainId: baseSepolia.id })}>Switch to Base Sepolia</button>
+          <button className="link" onClick={() => switchChain({ chainId: targetChain.id })}>Switch to {targetChain.name}</button>
         </div>
       )}
     </>

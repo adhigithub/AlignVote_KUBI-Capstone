@@ -7,3 +7,6 @@ contracts/coverage/
 circuits/target/
 agent/user.*.json
 agent/deployment.local.json
+agent/data.*.json
+.next/
+.env.local
