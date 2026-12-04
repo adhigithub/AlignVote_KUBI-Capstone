@@ -1,0 +1,5 @@
+weights = [10, 2, 9, 5, 5]
+salt = "12345"
+rules_hash = "0x1dc3894e77afd1051c23156c0a4c06055e6a75ae429de913ae1bce95653d9c03"
+topic_scores = [0, 2, 0, 1, 0]
+choice = 2
