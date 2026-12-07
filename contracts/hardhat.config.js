@@ -21,5 +21,12 @@ module.exports = {
       chainId: 84532,
       accounts: process.env.AGENT_PRIVATE_KEY ? [process.env.AGENT_PRIVATE_KEY] : [],
     },
+
+    // Polygon Amoy: the public testnet the KU DAO uses. AlignVote is its own separate contract there.
+    amoy: {
+      url: process.env.AMOY_RPC_URL || "https://polygon-amoy-bor-rpc.publicnode.com",
+      chainId: 80002,
+      accounts: process.env.AGENT_PRIVATE_KEY ? [process.env.AGENT_PRIVATE_KEY] : [],
+    },
   },
 };

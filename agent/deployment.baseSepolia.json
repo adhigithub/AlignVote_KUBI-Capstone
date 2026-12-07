@@ -1,0 +1,7 @@
+{
+  "network": "baseSepolia",
+  "chainId": 84532,
+  "alignVote": "0xE7eE7A7664B1E530D6caA676e07758EE6bdFa5e1",
+  "verifier": "0xfaf130d1D8dF224C94EEB7C9966609fDaD46e1d7",
+  "owner": "0x258C2f5943Dda5eEdf083a5d95dBe6a4Bec32f4f"
+}

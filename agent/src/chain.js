@@ -3,6 +3,7 @@
 // NETWORK in .env picks the chain:
 //   local        (default) the Hardhat chain on your computer: `npx hardhat node`
 //   baseSepolia  Base's free public testnet
+//   amoy         Polygon Amoy, the public testnet the KU DAO uses (AlignVote is its own contract there)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,7 @@ export const ROOT = path.join(HERE, "..");
 const NETWORKS = {
   local: { rpc: "http://127.0.0.1:8545", explorer: null },
   baseSepolia: { rpc: "https://sepolia.base.org", explorer: "https://sepolia.basescan.org" },
+  amoy: { rpc: "https://polygon-amoy-bor-rpc.publicnode.com", explorer: "https://amoy.polygonscan.com" },
 };
 
 export function networkName() {
@@ -24,6 +26,7 @@ export function networkName() {
 
 export function rpcUrl() {
   if (networkName() === "baseSepolia" && process.env.BASE_SEPOLIA_RPC_URL) return process.env.BASE_SEPOLIA_RPC_URL;
+  if (networkName() === "amoy" && process.env.AMOY_RPC_URL) return process.env.AMOY_RPC_URL;
   return NETWORKS[networkName()].rpc;
 }
 
@@ -58,12 +61,38 @@ const LOCAL_KEYS = {
   USER_PRIVATE_KEY: "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d", // account #1 (demo voter)
 };
 
+/** A connection that waits and retries when a free public node says "too many requests". */
+class PatientProvider extends ethers.JsonRpcProvider {
+  async send(method, params) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await super.send(method, params);
+      } catch (e) {
+        const msg = `${e?.error?.message || ""} ${e?.message || ""}`;
+        const limited = e?.error?.code === -32007 || /rate.?limit|request limit|too many requests|429/i.test(msg);
+        if (!limited || attempt >= 6) throw e;
+        await new Promise((r) => setTimeout(r, 300 * 2 ** attempt)); // 0.3s, 0.6s, 1.2s, ...
+      }
+    }
+  }
+}
+
+// One shared connection for the whole agent (fewer requests than one per wallet).
+// cacheTimeout -1: always ask the chain for fresh data (avoids "nonce already used" errors).
+let shared = null;
+function provider() {
+  if (!shared) {
+    shared = new PatientProvider(rpcUrl(), undefined, { cacheTimeout: -1 });
+    if (networkName() !== "local") shared.pollingInterval = 2000; // check for confirmations every 2s, not 4x/s
+  }
+  return shared;
+}
+
 /** The agent's or user's wallet: Hardhat test accounts locally, your keys from .env on a real network. */
 export function wallet(envName) {
   const key = networkName() === "local" ? LOCAL_KEYS[envName] : process.env[envName];
   if (!key) throw new Error(`${envName} is missing. Add it to agent/.env`);
-  // cacheTimeout -1: always ask the chain for fresh data (avoids "nonce already used" errors)
-  return new ethers.Wallet(key, new ethers.JsonRpcProvider(rpcUrl(), undefined, { cacheTimeout: -1 }));
+  return new ethers.Wallet(key, provider());
 }
 
 /** The AlignVote contract, using the address saved by contracts/scripts/deploy.js. */
@@ -78,3 +107,12 @@ export function alignVote(signer) {
 }
 
 export const STATUS = ["None", "Pending", "Cancelled", "Counted"];
+
+/**
+ * Fee settings for transactions. Amoy's nodes suggest a 70 gwei tip; 30 gwei is enough
+ * (the minimum is 25) and roughly halves the cost. Other networks use the defaults.
+ */
+export function fees() {
+  if (networkName() !== "amoy") return {};
+  return { maxPriorityFeePerGas: ethers.parseUnits("30", "gwei"), maxFeePerGas: ethers.parseUnits("200", "gwei") };
+}

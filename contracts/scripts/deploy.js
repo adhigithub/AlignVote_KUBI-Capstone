@@ -8,16 +8,22 @@ async function main() {
   const [deployer] = await ethers.getSigners();
   console.log(`Deploying from ${deployer.address} on "${network.name}"...`);
 
+  // Amoy's nodes suggest a 70 gwei tip; 30 is enough (minimum 25) and about halves the cost
+  const fees = network.name === "amoy"
+    ? { maxPriorityFeePerGas: ethers.parseUnits("30", "gwei"), maxFeePerGas: ethers.parseUnits("200", "gwei") }
+    : {};
+
   // The checker is split into two helper libraries + the main contract
-  const relations = await ethers.deployContract("RelationsLib");
-  const transcript = await ethers.deployContract("ZKTranscriptLib");
-  const verifier = await ethers.deployContract("HonkVerifier", {
+  const relations = await ethers.deployContract("RelationsLib", [], fees);
+  const transcript = await ethers.deployContract("ZKTranscriptLib", [], fees);
+  const verifier = await ethers.deployContract("HonkVerifier", [], {
+    ...fees,
     libraries: {
       RelationsLib: await relations.getAddress(),
       ZKTranscriptLib: await transcript.getAddress(),
     },
   });
-  const alignVote = await ethers.deployContract("AlignVote", [await verifier.getAddress()]);
+  const alignVote = await ethers.deployContract("AlignVote", [await verifier.getAddress()], fees);
   await alignVote.waitForDeployment();
 
   const out = {

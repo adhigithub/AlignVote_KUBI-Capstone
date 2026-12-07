@@ -1,6 +1,6 @@
 // Puts votes on-chain: post the proposal's AI summary, make a ZK receipt, submit the vote.
 import fs from "node:fs";
-import { wallet, alignVote, networkFile, txLink, STATUS } from "./chain.js";
+import { wallet, alignVote, networkFile, txLink, STATUS, fees } from "./chain.js";
 import { makeReceipt, rulesHash, CHOICE } from "./zk.js";
 
 const WEEK = 7 * 24 * 60 * 60;
@@ -9,7 +9,7 @@ const WEEK = 7 * 24 * 60 * 60;
 export async function postProposal(topicScores) {
   const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
   const endTime = Math.floor(Date.now() / 1000) + WEEK;
-  const receipt = await (await contract.createProposal(topicScores, endTime)).wait();
+  const receipt = await (await contract.createProposal(topicScores, endTime, fees())).wait();
   const event = receipt.logs.map((l) => contract.interface.parseLog(l)).find((e) => e?.name === "ProposalCreated");
   return { id: Number(event.args.id), endTime, txHash: receipt.hash };
 }
@@ -21,7 +21,7 @@ export async function postProposal(topicScores) {
 export async function castForUser(user, proposalId, topicScores, choice) {
   const contract = alignVote(wallet("AGENT_PRIVATE_KEY"));
   const { proof, rulesHash: hash } = await makeReceipt({ rules: user.rules, salt: user.salt, topicScores, choice });
-  const receipt = await (await contract.castVoteFor(user.address, proposalId, CHOICE[choice], proof)).wait();
+  const receipt = await (await contract.castVoteFor(user.address, proposalId, CHOICE[choice], proof, fees())).wait();
   return { txHash: receipt.hash, gasUsed: receipt.gasUsed, rulesHash: hash };
 }
 

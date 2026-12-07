@@ -22,7 +22,7 @@ import * as store from "./store.js";
 
 if (fs.existsSync(path.join(ROOT, ".env"))) process.loadEnvFile(path.join(ROOT, ".env"));
 const PORT = Number(process.env.PORT || 4001);
-const CHAIN_IDS = { local: 31337, baseSepolia: 84532 };
+const CHAIN_IDS = { local: 31337, baseSepolia: 84532, amoy: 80002 };
 
 // Errors the ZK verifier contract (Verifier.sol) throws when a proof is wrong, by selector
 const VERIFIER_ERRORS = Object.fromEntries(
@@ -232,6 +232,9 @@ async function readBody(req) {
     throw httpError(400, "Body must be JSON");
   }
 }
+
+// A network hiccup (e.g. a rate-limited public node) shouldn't take the whole API down
+process.on("unhandledRejection", (e) => console.error("Ignored error:", e?.shortMessage || e?.message || e));
 
 const server = http.createServer(async (req, res) => {
   // The websites run on other ports, so allow them to call us (CORS).
